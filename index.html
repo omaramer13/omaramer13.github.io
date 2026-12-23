@@ -146,7 +146,7 @@ img,svg{max-width:100%;height:auto;display:block}a{color:inherit}ul{padding:0;li
 <figure class="tm"><img src="roar-team.jpg" alt="Group photo of the ROAR mechanical team" loading="lazy"><figcaption>The ROAR mechanical team</figcaption></figure>
 <h3 style="font-size:24px;margin:44px 0 20px">Ain Shams ROAR projects</h3>
 <div class="rp" style="margin-top:0">
-<a href="#rover-carriage"><div class="im"><img src="rover.webp" alt="" loading="lazy"></div><div class="tx"><h3>Soil-sample carriage</h3><p>Preliminary design. Moves a clean cup under the drill at each of three sites.</p><span class="more" style="margin-top:10px">View full project</span></div></a>
+<a href="#rover-carriage"><div class="im"><img src="rover.webp" alt="" loading="lazy"></div><div class="tx"><h3>Soil-sample carriage</h3><p>Preliminary design, with animation. Moves a clean cup under the drill at each of three sites.</p><span class="more" style="margin-top:10px">View full project</span></div></a>
 <a href="#robotic-arm"><div class="im"><img src="arm-clean.webp" alt="" loading="lazy"></div><div class="tx"><h3>Robotic arm sizing</h3><p>Engineering study. Motor and gear checks for every joint of a six-axis arm. CAD model from GrabCAD.</p><span class="more" style="margin-top:10px">View full project</span></div></a>
 </div></div></section>
 <style>
@@ -232,6 +232,8 @@ img,svg{max-width:100%;height:auto;display:block}a{color:inherit}ul{padding:0;li
 <div class="nx"><button class="btn cl" type="button" data-l="#nile-boats">Copy link to this project</button><a class="btn" href="#cnc-router">Next: 4-axis CNC router</a></div></div></section>
 <section class="band pv" id="rover-carriage"><div class="in"><a class="bk" href="#roar">Back to Ain Shams ROAR</a><h1 tabindex="-1">Rover soil-sample carriage</h1><p class="lead">A sliding carriage that keeps three soil samples apart under a competition rover. This is a preliminary design, and the final version may change.</p>
 <div class="dt"><figure class="big plate"><img src="rover.webp" alt="CAD render of the sample carriage" loading="lazy"></figure><dl><div><dt>Team</dt><dd>ASU ROAR'27, Sample Caching</dd></div><div><dt>Competition</dt><dd>Micro Rover Challenge</dd></div><div><dt>Moving mass</dt><dd>376&nbsp;g in CAD, sized at 400&nbsp;g</dd></div><div><dt>Cup change</dt><dd>60 mm in 1.6 s</dd></div><div><dt>Status</dt><dd>Preliminary design, December 2026</dd></div></dl></div>
+<div class="vd"><h2>How it moves</h2><p>The drill fills cup A. The motor then turns both screws and slides the next clean cup under the outlet, once for cup B and once for cup C.</p><video src="rover-animation.mp4" poster="rover-animation.jpg" controls muted playsinline preload="none" width="1280" height="720" aria-label="Animation of the sample carriage filling three cups at three sites"></video><p class="soft">My animation of the preliminary design, 16 seconds, no sound.</p></div>
+<style>.vd{margin-top:48px}.vd h2{font-size:24px;margin-bottom:10px}.vd>p:first-of-type{max-width:70ch}.vd video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#11161c;border-radius:10px;margin:18px 0 10px}.vd .soft{font-size:15px}</style>
 <div class="sx"><div><h2>The task</h2><p>The rover drills at three sites, and mixed samples lose points. Each site needs its own clean cup under the drill outlet.</p></div>
 <div><h2>Design decisions</h2><ul><li>One cup per site, in a row, so only one moving axis is needed.</li><li>Linear guides mounted upside down under the chassis.</li><li>Two lead screws driven by one motor through three equal gears, so the sides cannot fall out of step.</li><li>A lighter printed frame, with cut-outs away from the load paths.</li></ul></div>
 <div><h2>What the calculations showed</h2><ul><li>The motor has a margin of 2.4 on a vertical slope, on top of a safety factor of 2.</li><li>The screw does not lock by itself, so the motor stays powered.</li><li>The guide maker’s bolt torque for iron would crush the printed plastic, so I set a lower limit.</li></ul></div>
@@ -330,7 +332,7 @@ const go=()=>{const id=location.hash.slice(1),p=pv.find(x=>x.id===id);
  pv.forEach(x=>x.classList.toggle('on',x===p));home.classList.toggle('off',!!p);
  if(p){scrollTo({top:0,behavior:'instant'});p.querySelector('h1').focus({preventScroll:true})}
  else if(id)document.getElementById(id)?.scrollIntoView()};
-addEventListener('hashchange',go);if(location.hash)go();
+addEventListener('hashchange',go);addEventListener('hashchange',()=>document.querySelectorAll('video').forEach(v=>v.pause()));if(location.hash)go();
 document.querySelectorAll('.cl').forEach(b=>b.addEventListener('click',async()=>{const t=b.textContent;try{await navigator.clipboard.writeText(location.href.split("#")[0]+b.dataset.l);b.textContent='Link copied'}catch{b.textContent="Copy the address bar"}setTimeout(()=>b.textContent=t,2500)}));
 }
 </script>
