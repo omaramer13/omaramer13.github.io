@@ -187,13 +187,15 @@ img,svg{max-width:100%;height:auto;display:block}a{color:inherit}ul{padding:0;li
 <div><h2>Tools and languages</h2><ul><li>SOLIDWORKS, FEA, CFD, GD&amp;T</li><li>MATLAB, Simulink</li><li>Arabic (native), English (B2)</li></ul></div>
 </div></section>
 <style>
-.bd .more{margin-top:12px;min-height:40px}
+.bd li{display:flex;flex-direction:column;align-items:center}
+.bd small{margin-top:auto}.bd .more{margin-top:12px;min-height:40px}
+.cd article{display:flex;flex-direction:column}.cd article>div:last-child{margin-top:auto!important;padding-top:10px}
 .ls ul{align-content:start;align-self:start}@media(max-width:700px){.xp+.more{margin-bottom:12px}}
 .xp{display:block;width:100%;max-width:300px;aspect-ratio:3/2;object-fit:cover;border-radius:8px;margin:14px 0 12px}
 .ev{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 24px}
 .ev article{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
 .ev img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px;margin-bottom:8px}
-.ev h3{font-size:18px}.ev p{font-size:16px}.ev .more{margin-top:auto}.ev p+.more{margin-top:8px}
+.ev h3{font-size:18px}.ev p{font-size:16px}.ev .more{margin-top:auto}.ev p:last-of-type{padding-bottom:8px}
 .tm{margin:44px 0 0}.tm img{display:block;width:100%;max-height:440px;object-fit:cover;object-position:50% 55%;border-radius:10px}.tm figcaption{margin-top:10px;font-size:15px;color:#a9d0f5}
 @media(max-width:1000px){.ev{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.ev{grid-template-columns:minmax(0,1fr)}.xp{max-width:none}}
